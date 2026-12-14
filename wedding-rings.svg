@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="ringGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF0B8" />
+      <stop offset="50%" stop-color="#D4AF37" />
+      <stop offset="100%" stop-color="#9E7616" />
+    </linearGradient>
+  </defs>
+  <circle cx="46" cy="66" r="24" stroke="url(#ringGold)" stroke-width="4.5" />
+  <circle cx="74" cy="66" r="24" stroke="url(#ringGold)" stroke-width="4.5" />
+  <polygon points="74,34 81,42 74,48 67,42" fill="#FFF7DE" stroke="#D4AF37" stroke-width="1.5" />
+  <path d="M60 16 L62.5 23.5 L70 26 L62.5 28.5 L60 36 L57.5 28.5 L50 26 L57.5 23.5 Z" fill="#F6E2A8" />
+</svg>

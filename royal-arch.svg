@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 180" fill="none">
+  <defs>
+    <linearGradient id="archGold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9B751C" />
+      <stop offset="30%" stop-color="#E7C873" />
+      <stop offset="50%" stop-color="#FFF2CC" />
+      <stop offset="70%" stop-color="#E7C873" />
+      <stop offset="100%" stop-color="#9B751C" />
+    </linearGradient>
+  </defs>
+  <path d="M20,170 L20,115 C20,75 65,68 95,48 C125,28 155,44 195,24 C235,4 275,18 300,6 C325,18 365,4 405,24 C445,44 475,28 505,48 C535,68 580,75 580,115 L580,170" stroke="url(#archGold)" stroke-width="2.5" />
+  <path d="M36,170 L36,120 C36,88 76,82 104,64 C132,46 162,58 198,40 C234,22 272,34 300,22 C328,34 366,22 402,40 C438,58 468,46 496,64 C524,82 564,88 564,120 L564,170" stroke="url(#archGold)" stroke-width="1.2" opacity="0.7" />
+  <circle cx="300" cy="40" r="6" fill="url(#archGold)" />
+</svg>
