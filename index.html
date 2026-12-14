@@ -11,10 +11,10 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <button class="music-toggle" id="musicToggle" type="button" aria-label="Play background music" aria-pressed="false">♫ Music: Off</button>
   <div class="gate" id="gate">
     <img class="gate-mandala" src="assets/mandala.svg" alt="">
     <img class="gate-arch" src="assets/royal-arch.svg" alt="">
+    <div class="ambient-petals" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="gate-card">
       <p class="eyebrow">Together With Our Families</p>
       <div class="flourish"><span></span><b>♥</b><span></span></div>
@@ -29,6 +29,7 @@
     <section class="hero" id="hero">
       <div class="hero-bg"></div>
       <img class="hero-mandala" src="assets/mandala.svg" alt="">
+      <div class="ambient-petals" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="hero-content">
         <span class="pill">02 May 2027</span>
         <img class="rings" src="assets/wedding-rings.svg" alt="Wedding rings">
@@ -36,7 +37,7 @@
         <h1><span class="groom-text">Niraj</span> <em>❤️</em> <span class="bride-text">Priyanka</span></h1>
         <p class="hero-tagline">Celebrating Love, Togetherness &amp; Forever</p>
         <div class="hero-actions">
-          <a class="gold-button" href="#events">Explore Celebrations</a>
+          <a class="gold-button" id="exploreCelebrations" href="#events">Explore Celebrations</a>
           <a class="outline-button" id="whatsappHero" href="#" target="_blank" rel="noopener noreferrer">RSVP via WhatsApp</a>
         </div>
       </div>
@@ -75,7 +76,7 @@
 
     <section class="events silk" id="events">
       <div class="container">
-        <div class="section-heading"><h2>Wedding Timeline &amp; Events</h2><p>Two auspicious days of rituals, vibrant celebrations, and royal vows.</p></div>
+        <div class="section-heading"><h2>Wedding Timeline &amp; Events</h2><p>A day of rituals, joyful celebrations, and royal vows.</p></div>
         <div class="day-grid">
           <article class="day-card">
             <span class="date-pill">02 MAY 2027</span>
@@ -95,11 +96,52 @@
         </div>
 
         <div class="event-grid">
-          <article class="event-card haldi"><small>02 May 2027</small><h3>Haldi Ceremony</h3><p>Golden turmeric blessings &amp; marigold hues</p><b>7:00 PM</b></article>
-          <article class="event-card mehndi"><small>02 May 2027</small><h3>Mehndi Ceremony</h3><p>Intricate henna motifs &amp; emerald elegance</p><b>7:00 PM</b></article>
-          <article class="event-card dj"><small>02 May 2027</small><h3>DJ Night</h3><p>Music, dance, lights &amp; celebration</p><b>7:00 PM – 11:00 PM</b></article>
-          <article class="event-card pooja"><small>02 May 2027</small><h3>Mantri Pooja</h3><p>Sacred prayers &amp; devotional blessings</p><b>9:00 AM</b></article>
-          <article class="event-card ceremony"><small>02 May 2027</small><h3>Wedding Ceremony</h3><p>Sacred vows beneath the royal mandap</p><b>6:00 PM onwards</b><p class="venue-name">Pachadumar, Garhwa</p></article>
+          <article class="event-card haldi">
+            <div class="event-card-heading">
+              <div><small><time datetime="2027-05-02">02 MAY 2027</time></small><h3>Haldi Ceremony</h3><p class="event-tagline">Golden blessings &amp; marigold hues</p></div>
+              <span class="event-icon" aria-hidden="true">☼</span>
+            </div>
+            <div class="event-ornament" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="event-meta"><p><span aria-hidden="true">◷</span><strong>Time:</strong> 7:00 PM</p><p><span aria-hidden="true">⌖</span><strong>Venue:</strong> Pachadumar, Garhwa</p></div>
+            <p class="event-description">Join us for joyful turmeric rituals, warm family blessings, and a bright start to the celebrations.</p>
+          </article>
+          <article class="event-card mehndi">
+            <div class="event-card-heading">
+              <div><small><time datetime="2027-05-02">02 MAY 2027</time></small><h3>Mehndi Ceremony</h3><p class="event-tagline">Henna artistry &amp; emerald elegance</p></div>
+              <span class="event-icon" aria-hidden="true">❀</span>
+            </div>
+            <div class="event-ornament" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="event-meta"><p><span aria-hidden="true">◷</span><strong>Time:</strong> 7:00 PM</p><p><span aria-hidden="true">⌖</span><strong>Venue:</strong> Pachadumar, Garhwa</p></div>
+            <p class="event-description">An evening of intricate mehndi, lively conversations, and treasured moments with family.</p>
+          </article>
+          <article class="event-card dj">
+            <div class="event-card-heading">
+              <div><small><time datetime="2027-05-02">02 MAY 2027</time></small><h3>DJ Night</h3><p class="event-tagline">Music, lights &amp; celebration</p></div>
+              <span class="event-icon" aria-hidden="true">♫</span>
+            </div>
+            <div class="event-ornament" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="event-meta"><p><span aria-hidden="true">◷</span><strong>Time:</strong> 7:00 PM – 11:00 PM</p><p><span aria-hidden="true">⌖</span><strong>Venue:</strong> Pachadumar, Garhwa</p></div>
+            <p class="event-description">Bring your dancing spirit for a festive night filled with music, laughter, and celebration.</p>
+          </article>
+          <article class="event-card pooja">
+            <div class="event-card-heading">
+              <div><small><time datetime="2027-05-02">02 MAY 2027</time></small><h3>Mantri Pooja</h3><p class="event-tagline">Auspicious prayers &amp; blessings</p></div>
+              <span class="event-icon" aria-hidden="true">ॐ</span>
+            </div>
+            <div class="event-ornament" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="event-meta"><p><span aria-hidden="true">◷</span><strong>Time:</strong> 9:00 AM</p><p><span aria-hidden="true">⌖</span><strong>Venue:</strong> Pachadumar, Garhwa</p></div>
+            <p class="event-description">We begin the wedding day with sacred prayers and the blessings of our loved ones.</p>
+          </article>
+          <article class="event-card ceremony">
+            <div class="event-card-heading">
+              <div><small><time datetime="2027-05-02">02 MAY 2027</time></small><h3>Wedding Ceremony</h3><p class="event-tagline">Sacred vows &amp; a new beginning</p></div>
+              <span class="event-icon" aria-hidden="true">♕</span>
+            </div>
+            <div class="event-ornament" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="event-meta"><p><span aria-hidden="true">◷</span><strong>Time:</strong> <span class="wedding-time-text">6:00 PM</span> onwards</p><p><span aria-hidden="true">⌖</span><strong>Venue:</strong> Pachadumar, Garhwa</p></div>
+            <p class="event-description">Celebrate Niraj and Priyanka as they exchange vows and begin their life together.</p>
+            <a class="event-map-link" href="https://maps.google.com/?q=Pachadumar%2C%20Garhwa%2C%20Jharkhand" target="_blank" rel="noopener noreferrer">Open wedding venue in Google Maps <span aria-hidden="true">↗</span></a>
+          </article>
         </div>
       </div>
     </section>
@@ -154,12 +196,52 @@
       </div>
     </section>
 
+    <section class="share-contact-section silk" id="share-invitation">
+      <div class="container share-contact-grid">
+        <article class="info-card share-card">
+          <span class="info-card-icon" aria-hidden="true">↗</span>
+          <h2>Share the Invitation</h2>
+          <p>Pass Niraj and Priyanka's wedding invitation along to family and friends.</p>
+          <div class="info-card-actions">
+            <a class="share-whatsapp-button" id="whatsappShare" href="#" target="_blank" rel="noopener noreferrer">Share on WhatsApp</a>
+            <button class="copy-invite-button" id="copyInvite" type="button">Copy invite link</button>
+          </div>
+          <p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p>
+        </article>
+        <article class="info-card contact-card">
+          <span class="info-card-icon" aria-hidden="true">♧</span>
+          <h2>Notify the Family</h2>
+          <p>Send a quick WhatsApp message to let the family know you received the invitation.</p>
+          <a class="family-phone" id="familyPhone" href="#" target="_blank" rel="noopener noreferrer">
+            <svg class="whatsapp-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.9L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5Z"/><path d="M9 8.3c.2-.5.4-.5.7-.5h.6c.2 0 .4.1.5.4l.8 1.8c.1.2.1.4 0 .6l-.6.7c-.2.2-.2.4-.1.6.4.7 1.1 1.4 1.8 1.8.2.1.4.1.6-.1l.7-.6c.2-.2.4-.2.6-.1l1.8.8c.3.1.4.3.4.5v.6c0 .3-.1.5-.5.7-.4.2-1 .4-1.7.3-1-.1-2.2-.6-3.5-1.7-1.1-.9-1.8-2.1-2-3.1-.2-.8.1-1.4.3-1.8Z"/></svg>
+            <span>+91 6353647411</span>
+          </a>
+          <div class="contact-actions">
+            <a class="contact-family-button" id="notifyFamily" href="#" target="_blank" rel="noopener noreferrer"><svg class="whatsapp-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.9L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5Z"/><path d="M9 8.3c.2-.5.4-.5.7-.5h.6c.2 0 .4.1.5.4l.8 1.8c.1.2.1.4 0 .6l-.6.7c-.2.2-.2.4-.1.6.4.7 1.1 1.4 1.8 1.8.2.1.4.1.6-.1l.7-.6c.2-.2.4-.2.6-.1l1.8.8c.3.1.4.3.4.5v.6c0 .3-.1.5-.5.7-.4.2-1 .4-1.7.3-1-.1-2.2-.6-3.5-1.7-1.1-.9-1.8-2.1-2-3.1-.2-.8.1-1.4.3-1.8Z"/></svg>Send visit ping</a>
+            <a class="contact-secondary-button" id="contactFamily" href="#" target="_blank" rel="noopener noreferrer"><svg class="whatsapp-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.9L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5Z"/><path d="M9 8.3c.2-.5.4-.5.7-.5h.6c.2 0 .4.1.5.4l.8 1.8c.1.2.1.4 0 .6l-.6.7c-.2.2-.2.4-.1.6.4.7 1.1 1.4 1.8 1.8.2.1.4.1.6-.1l.7-.6c.2-.2.4-.2.6-.1l1.8.8c.3.1.4.3.4.5v.6c0 .3-.1.5-.5.7-.4.2-1 .4-1.7.3-1-.1-2.2-.6-3.5-1.7-1.1-.9-1.8-2.1-2-3.1-.2-.8.1-1.4.3-1.8Z"/></svg>WhatsApp: +91 6353647411</a>
+          </div>
+          <small>This opens a pre-filled message in WhatsApp; it is only sent when you tap Send.</small>
+        </article>
+      </div>
+    </section>
+
     <footer>
       <img src="assets/royal-arch.svg" alt="">
-      <p>With love, <strong><span class="groom-text">Niraj</span> &amp; <span class="bride-text">Priyanka</span></strong></p>
-      <small>We cannot wait to celebrate with you</small>
+      <div class="footer-content">
+        <p class="footer-eyebrow">With love &amp; blessings</p>
+        <p class="footer-couple"><strong><span class="groom-text">Niraj</span> <em>❤️</em> <span class="bride-text">Priyanka</span></strong></p>
+        <p class="footer-date">02 May 2027</p>
+        <div class="footer-flourish"><span></span><b>✧</b><span></span></div>
+        <div class="footer-actions">
+          <a id="footerWhatsapp" href="#" target="_blank" rel="noopener noreferrer"><svg class="whatsapp-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.9L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5Z"/><path d="M9 8.3c.2-.5.4-.5.7-.5h.6c.2 0 .4.1.5.4l.8 1.8c.1.2.1.4 0 .6l-.6.7c-.2.2-.2.4-.1.6.4.7 1.1 1.4 1.8 1.8.2.1.4.1.6-.1l.7-.6c.2-.2.4-.2.6-.1l1.8.8c.3.1.4.3.4.5v.6c0 .3-.1.5-.5.7-.4.2-1 .4-1.7.3-1-.1-2.2-.6-3.5-1.7-1.1-.9-1.8-2.1-2-3.1-.2-.8.1-1.4.3-1.8Z"/></svg>WhatsApp: +91 6353647411</a>
+          <a href="#share-invitation">Share invitation</a>
+          <a href="#hero">Back to top ↑</a>
+        </div>
+        <small>We look forward to celebrating together</small>
+      </div>
     </footer>
   </main>
+    <audio id="backgroundMusic" src="assets/kudmayi.mp3" preload="none" loop></audio>
   <script src="script.js"></script>
 </body>
 </html>

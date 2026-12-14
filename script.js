@@ -1,17 +1,61 @@
 const weddingDate = new Date("2027-05-02T18:00:00").getTime();
+const whatsappNumber = "916353647411";
 const whatsappMessage = encodeURIComponent("Hi, I would love to attend Niraj & Priyanka's wedding!");
-const melody = [261.63, 329.63, 392, 440, 523.25, 440, 392, 329.63, 392, 440, 523.25, 587.33, 523.25, 440, 392, 329.63];
-let audioContext;
-let masterGain;
-let melodyTimer;
-let melodyIndex = 0;
-let droneOscillators = [];
-let musicPlaying = false;
+const backgroundMusic = document.getElementById("backgroundMusic");
+let musicStarting = false;
 
-const musicToggle = document.getElementById("musicToggle");
+function initializeRevealEffects() {
+  if (!("IntersectionObserver" in window)) return;
+
+  const revealItems = document.querySelectorAll(
+    ".royal-card, .person-card, .countdown-section .container, .section-heading, .day-card, .event-card, .location-card, .story-grid article, .wishes-card, .info-card"
+  );
+  const observer = new IntersectionObserver((entries, currentObserver) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        currentObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  revealItems.forEach((item) => {
+    item.classList.add("reveal");
+    observer.observe(item);
+  });
+}
+
+initializeRevealEffects();
 
 document.getElementById("whatsappHero").href =
-  `https://wa.me/916353647411?text=${whatsappMessage}`;
+  `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
+
+const invitationMessage =
+  `Niraj & Priyanka's wedding invitation — 02 May 2027. Join us for the celebrations: ${window.location.href}`;
+document.getElementById("whatsappShare").href =
+  `https://wa.me/?text=${encodeURIComponent(invitationMessage)}`;
+document.getElementById("notifyFamily").href =
+  `https://wa.me/${whatsappNumber}?text=${encodeURIComponent("Hi, I received Niraj & Priyanka's wedding invitation. Looking forward to celebrating with you!")}`;
+document.getElementById("contactFamily").href =
+  `https://wa.me/${whatsappNumber}?text=${encodeURIComponent("Hi, I have a question about Niraj & Priyanka's wedding.")}`;
+document.getElementById("footerWhatsapp").href =
+  `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
+document.getElementById("familyPhone").href =
+  `https://wa.me/${whatsappNumber}?text=${encodeURIComponent("Hi, I would like to contact you about Niraj & Priyanka's wedding.")}`;
+
+document.getElementById("copyInvite").addEventListener("click", async () => {
+  const copyStatus = document.getElementById("copyStatus");
+  try {
+    if (!navigator.clipboard) {
+      throw new Error("Clipboard access is unavailable in this browser context.");
+    }
+    await navigator.clipboard.writeText(window.location.href);
+    copyStatus.textContent = "Invitation link copied.";
+  } catch (error) {
+    console.error("Could not copy the invitation link.", error);
+    copyStatus.textContent = "Could not copy automatically. Copy the address from your browser.";
+  }
+});
 
 document.getElementById("bestWishesForm").addEventListener("submit", (event) => {
   event.preventDefault();
@@ -25,7 +69,7 @@ document.getElementById("bestWishesForm").addEventListener("submit", (event) => 
   if (!event.currentTarget.reportValidity()) return;
 
   const message = `Best wishes for Niraj & Priyanka!\n\nFrom: ${guestName}\n\n${guestMessage}`;
-  const whatsappUrl = `https://wa.me/916353647411?text=${encodeURIComponent(message)}`;
+  const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
   window.open(whatsappUrl, "_blank", "noopener,noreferrer");
 });
 
@@ -33,107 +77,25 @@ document.getElementById("openInvite").addEventListener("click", () => {
   const gate = document.getElementById("gate");
   gate.classList.add("open");
   setTimeout(() => { gate.style.display = "none"; }, 800);
-  startMusic();
 });
 
-musicToggle.addEventListener("click", () => {
-  if (musicPlaying) {
-    stopMusic();
-  } else {
-    startMusic();
-  }
-});
-
-function updateMusicButton(isPlaying, unavailable = false) {
-  musicPlaying = isPlaying;
-  musicToggle.setAttribute("aria-pressed", String(isPlaying));
-  musicToggle.setAttribute("aria-label", isPlaying ? "Pause background music" : "Play background music");
-  musicToggle.textContent = unavailable ? "♫ Music unavailable" : `♫ Music: ${isPlaying ? "On" : "Off"}`;
-}
-
-function playNote(frequency, startAt) {
-  const filter = audioContext.createBiquadFilter();
-  filter.type = "lowpass";
-  filter.frequency.setValueAtTime(2400, startAt);
-
-  const envelope = audioContext.createGain();
-  envelope.gain.setValueAtTime(0.0001, startAt);
-  envelope.gain.exponentialRampToValueAtTime(0.16, startAt + 0.025);
-  envelope.gain.exponentialRampToValueAtTime(0.0001, startAt + 1.1);
-  filter.connect(envelope);
-  envelope.connect(masterGain);
-
-  [[frequency, "triangle", 0.22], [frequency, "sine", 0.7], [frequency * 2, "sine", 0.08]].forEach(
-    ([pitch, type, volume]) => {
-      const oscillator = audioContext.createOscillator();
-      const partialGain = audioContext.createGain();
-      oscillator.type = type;
-      oscillator.frequency.setValueAtTime(pitch, startAt);
-      partialGain.gain.setValueAtTime(volume, startAt);
-      oscillator.connect(partialGain);
-      partialGain.connect(filter);
-      oscillator.start(startAt);
-      oscillator.stop(startAt + 1.15);
-    }
-  );
-}
-
-function playDrone() {
-  [[65.41, 0.16], [98, 0.09], [130.81, 0.045]].forEach(([frequency, volume]) => {
-    const oscillator = audioContext.createOscillator();
-    const gain = audioContext.createGain();
-    oscillator.type = "sine";
-    oscillator.frequency.value = frequency;
-    gain.gain.value = volume;
-    oscillator.connect(gain);
-    gain.connect(masterGain);
-    oscillator.start();
-    droneOscillators.push(oscillator);
-  });
-}
+document.getElementById("exploreCelebrations").addEventListener("click", startMusic);
 
 async function startMusic() {
-  const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
-  if (!AudioContextConstructor) {
-    updateMusicButton(false, true);
+  if (!backgroundMusic) {
+    console.error("Background music could not be found.");
     return;
   }
+  if (!backgroundMusic.paused || musicStarting) return;
 
+  musicStarting = true;
   try {
-    if (!audioContext || audioContext.state === "closed") {
-      audioContext = new AudioContextConstructor();
-      masterGain = audioContext.createGain();
-      masterGain.gain.value = 0.3;
-      masterGain.connect(audioContext.destination);
-    }
-    await audioContext.resume();
-    if (musicPlaying) return;
-
-    masterGain.gain.cancelScheduledValues(audioContext.currentTime);
-    masterGain.gain.setValueAtTime(0.3, audioContext.currentTime);
-    updateMusicButton(true);
-    playDrone();
-    melodyIndex = 0;
-    playNote(melody[melodyIndex], audioContext.currentTime + 0.05);
-    melodyIndex = (melodyIndex + 1) % melody.length;
-    melodyTimer = setInterval(() => {
-      if (audioContext.state === "running") {
-        playNote(melody[melodyIndex], audioContext.currentTime + 0.03);
-        melodyIndex = (melodyIndex + 1) % melody.length;
-      }
-    }, 650);
+    await backgroundMusic.play();
   } catch (error) {
     console.error("Could not start background music.", error);
-    updateMusicButton(false, true);
+  } finally {
+    musicStarting = false;
   }
-}
-
-function stopMusic() {
-  clearInterval(melodyTimer);
-  droneOscillators.forEach((oscillator) => oscillator.stop());
-  droneOscillators = [];
-  masterGain.gain.setTargetAtTime(0.0001, audioContext.currentTime, 0.04);
-  updateMusicButton(false);
 }
 
 function updateCountdown() {
