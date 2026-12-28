@@ -1,4 +1,4 @@
-const weddingDate = new Date("2027-05-02T18:00:00").getTime();
+const weddingDate = new Date("2027-05-08T18:00:00").getTime();
 const whatsappNumber = "916353647411";
 const whatsappMessage = encodeURIComponent("Hi, I would love to attend Priyanka & Niraj's wedding!");
 const backgroundMusic = document.getElementById("backgroundMusic");
@@ -68,7 +68,7 @@ document.getElementById("bestWishesForm").addEventListener("submit", (event) => 
   messageInput.setCustomValidity(guestMessage ? "" : "Please enter your wishes.");
   if (!event.currentTarget.reportValidity()) return;
 
-  const message = `Best wishes for Niraj & Priyanka!\n\nFrom: ${guestName}\n\n${guestMessage}`;
+  const message = `Best wishes for Priyanka & Niraj!\n\nFrom: ${guestName}\n\n${guestMessage}`;
   const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
   window.open(whatsappUrl, "_blank", "noopener,noreferrer");
 });
