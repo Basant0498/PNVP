@@ -1,6 +1,6 @@
 const weddingDate = new Date("2027-05-02T18:00:00").getTime();
 const whatsappNumber = "916353647411";
-const whatsappMessage = encodeURIComponent("Hi, I would love to attend Niraj & Priyanka's wedding!");
+const whatsappMessage = encodeURIComponent("Hi, I would love to attend Priyanka & Niraj's wedding!");
 const backgroundMusic = document.getElementById("backgroundMusic");
 let musicStarting = false;
 
@@ -31,17 +31,17 @@ document.getElementById("whatsappHero").href =
   `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
 
 const invitationMessage =
-  `Niraj & Priyanka's wedding invitation — 08 May 2027. Join us for the celebrations: ${window.location.href}`;
+  `Priyanka & Niraj's wedding invitation — 08 May 2027. Join us for the celebrations: ${window.location.href}`;
 document.getElementById("whatsappShare").href =
   `https://wa.me/?text=${encodeURIComponent(invitationMessage)}`;
 document.getElementById("notifyFamily").href =
-  `https://wa.me/${whatsappNumber}?text=${encodeURIComponent("Hi, I received Niraj & Priyanka's wedding invitation. Looking forward to celebrating with you!")}`;
+  `https://wa.me/${whatsappNumber}?text=${encodeURIComponent("Hi, I received Priyanka & Niraj's wedding invitation. Looking forward to celebrating with you!")}`;
 document.getElementById("contactFamily").href =
-  `https://wa.me/${whatsappNumber}?text=${encodeURIComponent("Hi, I have a question about Niraj & Priyanka's wedding.")}`;
+  `https://wa.me/${whatsappNumber}?text=${encodeURIComponent("Hi, I have a question about Priyanka & Niraj's wedding.")}`;
 document.getElementById("footerWhatsapp").href =
   `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
 document.getElementById("familyPhone").href =
-  `https://wa.me/${whatsappNumber}?text=${encodeURIComponent("Hi, I would like to contact you about Niraj & Priyanka's wedding.")}`;
+  `https://wa.me/${whatsappNumber}?text=${encodeURIComponent("Hi, I would like to contact you about Priyanka & Niraj's wedding.")}`;
 
 document.getElementById("copyInvite").addEventListener("click", async () => {
   const copyStatus = document.getElementById("copyStatus");
