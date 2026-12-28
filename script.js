@@ -31,7 +31,7 @@ document.getElementById("whatsappHero").href =
   `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
 
 const invitationMessage =
-  `Niraj & Priyanka's wedding invitation — 02 May 2027. Join us for the celebrations: ${window.location.href}`;
+  `Niraj & Priyanka's wedding invitation — 08 May 2027. Join us for the celebrations: ${window.location.href}`;
 document.getElementById("whatsappShare").href =
   `https://wa.me/?text=${encodeURIComponent(invitationMessage)}`;
 document.getElementById("notifyFamily").href =
